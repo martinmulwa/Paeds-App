@@ -8,9 +8,7 @@ import { questions7 as q7 } from './questions7';
 import { questions8 as q8 } from './questions8';
 import { questions9 as q9 } from './questions9';
 import { questions10 as q10 } from './questions10';
-import { addedQuestions as q11 } from './added_questions';
 import { Question } from '../types';
 
-export const questions: Question[] = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...q9, ...q10, ...q11];
-
+export const questions: Question[] = [...q1, ...q2, ...q3, ...q4, ...q5, ...q6, ...q7, ...q8, ...q9, ...q10];
 
