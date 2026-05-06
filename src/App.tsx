@@ -15,10 +15,13 @@ export default function App() {
   const [showScore, setShowScore] = useState(false);
 
   const numSets = Math.ceil(questions.length / SET_SIZE);
-  const setOptions = Array.from({ length: numSets }, (_, i) => ({
-    id: i,
-    label: `Revision Set ${i + 1}: Questions ${i * SET_SIZE + 1} - ${Math.min((i + 1) * SET_SIZE, questions.length)}`
-  }));
+  const setOptions = Array.from({ length: numSets }, (_, i) => {
+    const isBonus = i * SET_SIZE >= 300;
+    return {
+      id: i,
+      label: `Revision Set ${i + 1} ${isBonus ? '(Bonus)' : '(Original)'}: Questions ${i * SET_SIZE + 1} - ${Math.min((i + 1) * SET_SIZE, questions.length)}`
+    };
+  });
 
   const activeQuestions = useMemo(() => {
     return questions.slice(currentSet * SET_SIZE, (currentSet + 1) * SET_SIZE);
